@@ -1,0 +1,28 @@
+:root{
+  --pm-brand: #0d6efd;
+}
+
+body{
+  background: #f8f9fa;
+}
+
+.pm-card{
+  border: 0;
+  box-shadow: 0 8px 24px rgba(0,0,0,.06);
+}
+
+.pm-logo{
+  max-height: 64px;
+  width: auto;
+}
+
+.pm-question-marks{
+  float: right;
+  font-weight: 600;
+}
+
+.pm-muted{
+  color: #6c757d;
+}
+
+

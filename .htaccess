@@ -1,0 +1,96 @@
+RewriteEngine On
+
+# -------------------------
+# Basic hardening (production)
+# -------------------------
+
+# Disable directory listing
+Options -Indexes
+
+# Block access to internal folders (even if files exist)
+RewriteRule ^(install|sql|includes)/ - [F,L]
+
+# Block common sensitive files by extension
+<FilesMatch "\.(sql|log|env|ini|bak|old|zip|rar)$">
+  Require all denied
+</FilesMatch>
+
+# Basic security headers
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# If the request is for an existing file/folder, serve it directly
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# -------------------------
+# Extensionless core routes
+# -------------------------
+RewriteRule ^$ index.php [QSA,L]
+RewriteRule ^about/?$ about.php [QSA,L]
+RewriteRule ^contact/?$ contact.php [QSA,L]
+RewriteRule ^login/?$ login.php [QSA,L]
+RewriteRule ^logout/?$ logout.php [QSA,L]
+RewriteRule ^paper-generator/?$ generate_paper.php [QSA,L]
+
+# SPA content endpoint (no .php in URL)
+RewriteRule ^app/content/?$ app_content.php [QSA,L]
+
+# -------------------------
+# Pretty URLs (internal rewrite)
+# URL stays clean like /admin/dashboard
+# but Apache internally serves app.php?page=...
+# -------------------------
+
+# Admin
+RewriteRule ^admin/?$ app.php?page=home [QSA,L]
+RewriteRule ^admin/dashboard/?$ app.php?page=home [QSA,L]
+
+RewriteRule ^admin/schoolRegister/?$ app.php?page=schools_register [QSA,L]
+RewriteRule ^admin/contact-queries/?$ app.php?page=contact_queries_demo [QSA,L]
+RewriteRule ^admin/classes-and-subjects/?$ app.php?page=classes_subjects_demo [QSA,L]
+RewriteRule ^admin/manage-units-questions/?$ app.php?page=manage_units_questions [QSA,L]
+RewriteRule ^admin/global-question-bank/?$ app.php?page=global_question_bank_demo [QSA,L]
+RewriteRule ^admin/news-alerts/?$ app.php?page=news_alerts_demo [QSA,L]
+RewriteRule ^admin/revenue-stats/?$ app.php?page=stats_demo [QSA,L]
+RewriteRule ^admin/papers/generate/?$ app.php?page=admin_generate_paper [QSA,L]
+RewriteRule ^admin/papers/manual/?$ app.php?page=admin_manual_paper [QSA,L]
+RewriteRule ^admin/papers/automatic/?$ app.php?page=admin_automatic_paper [QSA,L]
+RewriteRule ^admin/papers/history/?$ app.php?page=admin_paper_history [QSA,L]
+RewriteRule ^admin/papers/saved/?$ app.php?page=saved_papers [QSA,L]
+
+# School
+RewriteRule ^school/?$ app.php?page=home [QSA,L]
+RewriteRule ^school/classes-and-subjects/?$ app.php?page=classes_subjects_demo [QSA,L]
+RewriteRule ^school/question-bank/?$ app.php?page=question_bank_demo [QSA,L]
+RewriteRule ^school/contact-support/?$ app.php?page=support_contact [QSA,L]
+
+# Teacher
+RewriteRule ^teacher/?$ app.php?page=home [QSA,L]
+RewriteRule ^teacher/paper-generator/?$ app.php?page=paper_generator_demo [QSA,L]
+RewriteRule ^teacher/manual-paper/?$ app.php?page=manual_paper [QSA,L]
+RewriteRule ^teacher/automatic-paper/?$ app.php?page=automatic_paper [QSA,L]
+RewriteRule ^teacher/papers/history/?$ app.php?page=paper_history [QSA,L]
+RewriteRule ^teacher/papers/pattern/?$ app.php?page=paper_pattern [QSA,L]
+RewriteRule ^teacher/papers/format/?$ app.php?page=paper_format [QSA,L]
+RewriteRule ^teacher/papers/saved/?$ app.php?page=saved_papers [QSA,L]
+RewriteRule ^teacher/my-question-bank/?$ app.php?page=my_question_bank_demo [QSA,L]
+RewriteRule ^teacher/contact-support/?$ app.php?page=support_contact [QSA,L]
+
+# School paper routes
+RewriteRule ^school/manual-paper/?$ app.php?page=manual_paper [QSA,L]
+RewriteRule ^school/automatic-paper/?$ app.php?page=automatic_paper [QSA,L]
+RewriteRule ^school/papers/history/?$ app.php?page=paper_history [QSA,L]
+RewriteRule ^school/papers/pattern/?$ app.php?page=paper_pattern [QSA,L]
+RewriteRule ^school/papers/format/?$ app.php?page=paper_format [QSA,L]
+RewriteRule ^school/papers/saved/?$ app.php?page=saved_papers [QSA,L]
+
+# Generic app home
+RewriteRule ^app/home/?$ app.php?page=home [QSA,L]
+
+

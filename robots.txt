@@ -1,0 +1,11 @@
+User-agent: *
+Disallow: /app/
+Disallow: /admin/
+Disallow: /school/
+Disallow: /teacher/
+
+Sitemap: sitemap.xml
+
+
+
+
